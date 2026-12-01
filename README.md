@@ -1,8 +1,8 @@
 # ffmpeg.wasm, audio only
 
-This is the FFmpeg build behind [PrivAudio](https://privaudio.com), a converter that turns audio files into MP3, M4A, OGG or WAV inside the browser, without uploading them anywhere.
+This is an audio-only fork of [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm), the build of FFmpeg behind [PrivAudio](https://privaudio.com), a converter that turns audio files into MP3, M4A, OGG or WAV inside the browser, without uploading them anywhere.
 
-The standard [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core can do almost anything FFmpeg can, so the browser has to download all of it before the first conversion. PrivAudio only ever reads audio, so I rebuilt the core with everything else switched off.
+The standard ffmpeg.wasm core can do almost anything FFmpeg can, so the browser has to download all of it before the first conversion. PrivAudio only ever reads audio, so I rebuilt the core with everything else switched off.
 
 | Single-threaded core | Download (gzip) | On disk |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ That's 80% less to download before the first file converts.
 - The multi-threaded core starts with 128 MB of memory instead of 1 GB.
 - The Docker images are pinned by digest, and FFmpeg, LAME, Ogg, Opus and Vorbis by commit. Only the build tools from apt (autoconf, automake, libtool, pkg-config, ragel) follow the image's package index.
 
-The JavaScript packages (`@ffmpeg/ffmpeg`, `@ffmpeg/util`) are unchanged, so the API is upstream's. See its [documentation](https://ffmpegwasm.netlify.app/docs/overview).
+The JavaScript packages (`@ffmpeg/ffmpeg`, `@ffmpeg/util`) are unchanged, so the API is upstream's. See its [documentation](https://ffmpegwasm.netlify.app/docs/overview/).
 
 ## Build
 
@@ -32,7 +32,7 @@ node scripts/verify-core.cjs     # fails if a format PrivAudio relies on is miss
 
 `make prd-mt` still builds the multi-threaded core, but PrivAudio doesn't use it and I don't test it.
 
-## Licence
+## License
 
 - The JavaScript wrapper is MIT, from upstream. See [LICENSE](LICENSE).
 - The compiled core is FFmpeg, built without `--enable-gpl`, so it is LGPL-2.1-or-later. It links LAME (LGPL) and Ogg, Vorbis and Opus (BSD).
