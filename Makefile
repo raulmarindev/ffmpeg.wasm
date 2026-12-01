@@ -6,7 +6,7 @@ DEV_ARGS := --progress=plain
 
 DEV_CFLAGS := --profiling
 DEV_MT_CFLAGS := $(DEV_CFLAGS) $(MT_FLAGS)
-# Safe optimizations only - excluded: -flto (bloat), -ffast-math (breaks audio), -DNDEBUG (breaks checks)
+# Not used: -flto, -ffast-math and -DNDEBUG
 PROD_CFLAGS := -O3 -msimd128 -fno-rtti -fno-exceptions
 PROD_MT_CFLAGS := $(PROD_CFLAGS) $(MT_FLAGS)
 
