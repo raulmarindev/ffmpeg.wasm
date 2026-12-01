@@ -18,8 +18,8 @@ Module["DEFAULT_ARGS_FFPROBE"] = DEFAULT_ARGS_FFPROBE;
 
 Module["ret"] = -1;
 Module["timeout"] = -1;
-Module["logger"] = () => {};
-Module["progress"] = () => {};
+Module["logger"] = () => { };
+Module["progress"] = () => { };
 
 /**
  * Functions
