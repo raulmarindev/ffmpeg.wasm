@@ -18,8 +18,8 @@ Module["DEFAULT_ARGS_FFPROBE"] = DEFAULT_ARGS_FFPROBE;
 
 Module["ret"] = -1;
 Module["timeout"] = -1;
-Module["logger"] = () => {};
-Module["progress"] = () => {};
+Module["logger"] = () => { };
+Module["progress"] = () => { };
 
 /**
  * Functions
@@ -44,12 +44,15 @@ function stringsToPtr(strs) {
 }
 
 function print(message) {
-  Module["logger"]({ type: "stdout", message });
+  if (message) {
+    Module["logger"]({ type: "stdout", message });
+  }
 }
 
 function printErr(message) {
-  if (!message.startsWith("Aborted(native code called abort())"))
+  if (message && !message.startsWith("Aborted(native code called abort())")) {
     Module["logger"]({ type: "stderr", message });
+  }
 }
 
 function exec(..._args) {
@@ -57,7 +60,8 @@ function exec(..._args) {
   try {
     Module["_ffmpeg"](args.length, stringsToPtr(args));
   } catch (e) {
-    if (!e.message.startsWith("Aborted")) {
+    const msg = e && e.message || String(e) || "";
+    if (!msg.startsWith("Aborted")) {
       throw e;
     }
   }
@@ -69,7 +73,8 @@ function ffprobe(..._args) {
   try {
     Module["_ffprobe"](args.length, stringsToPtr(args));
   } catch (e) {
-    if (!e.message.startsWith("Aborted")) {
+    const msg = e && e.message || String(e) || "";
+    if (!msg.startsWith("Aborted")) {
       throw e;
     }
   }
